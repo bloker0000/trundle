@@ -1,0 +1,55 @@
+/* a map screen: the map lies under everything, the panels stack on top in three rows */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 0 var(--safe-right) 0 var(--safe-left);
+  overflow: hidden;
+  /* the map is shared by every screen and lies under it, so a touch outside the panels goes through to it */
+  pointer-events: none;
+}
+
+/* the bar at the top and the panel at the bottom take their own touches */
+.screen > * {
+  pointer-events: auto;
+}
+
+/* the middle row, where you see the map between the panels */
+.visibleArea {
+  position: relative;
+  /* fixed, or the list of steps pushes it into a row of its own at the bottom */
+  grid-area: 2 / 1;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: var(--gutter);
+  /* touches in the empty middle go through to the map */
+  pointer-events: none;
+  /* the map buttons check how much room is left here, see MapButtons.module.css */
+  container-type: size;
+}
+
+/* no panel under it, so it keeps clear of the home bar itself */
+.visibleArea:last-child {
+  padding-bottom: max(var(--gutter), var(--safe-bottom));
+}
+
+/* a phone on its side is too low for a map between the panels, so there it lies next to them */
+@media (min-width: 600px) and (max-height: 559px) {
+  .screen {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  }
+
+  .visibleArea {
+    grid-area: 1 / 2 / 4 / 3;
+  }
+
+  /* no weight of its own, the list of steps takes more rows than this */
+  :where(.screen) > :where(:last-child:not(.visibleArea)) {
+    grid-area: 3 / 1;
+  }
+}

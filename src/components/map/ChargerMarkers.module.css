@@ -1,0 +1,51 @@
+.marker {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 3px solid var(--color-paper);
+  border-radius: 12px;
+  background: var(--color-muted);
+  color: var(--color-paper);
+  box-shadow: var(--shadow-float);
+  transition:
+    transform var(--motion-quick) var(--ease-out),
+    border-color var(--motion-quick) var(--ease-out);
+  /* they come up nearest first, the order of the list */
+  animation: pop var(--motion-base) var(--ease-land) backwards;
+  animation-delay: calc(var(--order, 0) * 18ms);
+}
+
+.marker[data-has-free-spot='true'] {
+  background: var(--color-indigo);
+  color: var(--color-butter);
+}
+
+.marker[aria-pressed='true'] {
+  border-color: var(--color-butter);
+  transform: scale(1.25);
+}
+
+.marker svg {
+  width: 22px;
+  height: 22px;
+}
+
+[data-is-leaving] .marker {
+  animation: shrink var(--motion-base) var(--ease-in) forwards;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes shrink {
+  to {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

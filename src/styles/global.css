@@ -1,0 +1,239 @@
+:root {
+  --color-indigo: #232a7c;
+  --color-indigo-pressed: #181e5e;
+  --color-butter: #ffce3d;
+  --color-road: #232a7c;
+
+  --color-ink: #171a35;
+  --color-muted: #555975;
+  --color-paper: #ffffff;
+  --color-wash: #f3f2ee;
+  --color-line: #dbdbe3;
+  --color-signal: #d52b1e;
+  --color-amber: #b86e00;
+
+  /* the phone drawn on the page around the app */
+  --color-phone: #14162b;
+  --color-phone-edge: #3a3e63;
+
+  /* the map, see src/services/map-style.ts */
+  --color-map-ground: #f4f1e9;
+  --color-map-town: #ece8de;
+  --color-map-green: #d9e4cb;
+  --color-map-water: #b5cfe4;
+  --color-map-building: #e0dbcf;
+  --color-map-road: #ffffff;
+  --color-map-main-road: #ffffff;
+  --color-map-road-edge: #cdc8bb;
+  --color-map-motorway: #dcd8ce;
+  --color-map-motorway-edge: #c9c5ba;
+
+  --font-family: 'Gabarito Variable', system-ui, sans-serif;
+  --size-small: 0.94rem;
+  --size-body: 1.06rem;
+  --size-large: 1.3rem;
+  --size-figure: 2.25rem;
+  --size-figure-large: 2.9rem;
+
+  --tap-size: 56px;
+  --radius-sheet: 22px;
+  --radius-control: 14px;
+  --shadow-float: 0 6px 20px rgb(18 22 66 / 16%), 0 1px 3px rgb(18 22 66 / 22%);
+  --shadow-sheet: 0 -6px 24px rgb(18 22 66 / 14%);
+  --shadow-pin: 0 3px 4px rgb(18 22 66 / 35%);
+  --shadow-phone: 0 40px 70px -20px rgb(18 22 66 / 45%), 0 12px 24px rgb(18 22 66 / 22%);
+  --gutter: 16px;
+  /* the phone frame sets its own, for the status bar and the home bar it draws over the app */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* motion: quick for a press, base for something sliding in, morph for a panel turning into the next */
+  --motion-quick: 140ms;
+  --motion-base: 260ms;
+  --motion-morph: 380ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* a little past the end and back, for a pin that lands */
+  --ease-land: cubic-bezier(0.3, 1.5, 0.6, 1);
+  /* how far a page travels while it fades in or out */
+  --page-shift: 40px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--size-body);
+  line-height: 1.45;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* inside the phone frame, see src/app-main.tsx */
+[data-in-phone-frame] {
+  --safe-top: 52px;
+  --safe-bottom: 30px;
+
+  /* a phone has no scrollbars and doesnt select its own buttons */
+  scrollbar-width: none;
+  user-select: none;
+}
+
+[data-in-phone-frame] * {
+  scrollbar-width: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* screen changes, see src/components/transitions.tsx */
+
+/* the top bar morphs above a page that opens or closes under it */
+::view-transition-group(top-bar) {
+  z-index: 1;
+}
+
+::view-transition-group(.fade) {
+  animation-duration: var(--motion-base);
+}
+
+::view-transition-old(.hold) {
+  animation: none;
+}
+
+::view-transition-new(.page-in) {
+  animation: page-in var(--motion-base) var(--ease-out) both;
+}
+
+::view-transition-old(.page-out) {
+  animation: page-out var(--motion-base) var(--ease-in) both;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--motion-morph);
+  animation-timing-function: var(--ease-out);
+}
+
+/* both screens keep their own proportions while the box between them changes size, so no text stretches */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+  animation-duration: var(--motion-morph);
+}
+
+/* a sheet with nothing to turn into slides up from the bottom, or down out of view */
+::view-transition-new(.rise):only-child {
+  animation: rise var(--motion-base) var(--ease-out);
+}
+
+::view-transition-old(.sink):only-child {
+  animation: sink var(--motion-base) var(--ease-in) forwards;
+}
+
+/* and a top bar drops in from above, or lifts away */
+::view-transition-new(.drop):only-child {
+  animation: drop var(--motion-base) var(--ease-out);
+}
+
+::view-transition-old(.lift):only-child {
+  animation: lift var(--motion-base) var(--ease-in) forwards;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sink {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-110%);
+  }
+}
+
+@keyframes lift {
+  to {
+    transform: translateY(-110%);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--page-shift));
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--page-shift));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

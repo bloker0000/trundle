@@ -1,0 +1,66 @@
+.banner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  max-width: 560px;
+  /* fits two lines of text, so it keeps its height when the next street has a shorter name */
+  min-height: 126px;
+  margin: max(var(--gutter), var(--safe-top)) var(--gutter) 0;
+  padding: 14px 18px;
+  overflow: hidden;
+  border-radius: var(--radius-sheet);
+  background: var(--color-indigo);
+  color: var(--color-paper);
+  box-shadow: var(--shadow-float);
+}
+
+.content {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+/* a new turn comes in from the right, the way you read the next sign coming up */
+.next {
+  animation: next-turn var(--motion-base) var(--ease-out) both;
+}
+
+.icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  color: var(--color-butter);
+  stroke-width: 2.8;
+}
+
+.words {
+  display: grid;
+  gap: 2px;
+}
+
+.distance {
+  font-size: var(--size-figure-large);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  font-size: var(--size-large);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+@keyframes next-turn {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@media (min-width: 600px) and (max-height: 559px) {
+  .banner {
+    margin-right: 0;
+  }
+}

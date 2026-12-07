@@ -1,0 +1,82 @@
+/* covers the map and the sheet row, the header stays above it */
+.panel {
+  position: relative;
+  z-index: 2;
+  grid-area: 2 / 1 / 4 / 2;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+  background: var(--color-paper);
+}
+
+.top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--gutter);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: var(--size-figure);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-indigo);
+}
+
+.distance {
+  font-size: var(--size-body);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.steps {
+  margin: 0;
+  padding: 0 var(--gutter) max(16px, var(--safe-bottom));
+  overflow-y: auto;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  justify-self: center;
+  color: var(--color-indigo);
+  stroke-width: 2.4;
+}
+
+.words {
+  display: grid;
+  gap: 2px;
+}
+
+.text {
+  font-weight: 800;
+}
+
+.stepDistance {
+  font-size: var(--size-small);
+  color: var(--color-muted);
+}
+
+@media (min-width: 600px) and (max-height: 559px) {
+  .panel {
+    margin: 12px 0 0 var(--gutter);
+    overflow: hidden;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    box-shadow: var(--shadow-float);
+  }
+}

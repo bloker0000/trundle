@@ -1,0 +1,47 @@
+.road {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3800px;
+  height: 1600px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* there the texts stand under each other and leave no room for it */
+@media (max-width: 1060px) {
+  .road {
+    display: none;
+  }
+}
+
+.road path {
+  fill: none;
+}
+
+.edge {
+  stroke: var(--color-paper);
+  stroke-width: 112;
+}
+
+.surface {
+  stroke: var(--color-indigo);
+  stroke-width: 92;
+}
+
+.dashes {
+  stroke: var(--color-butter);
+  stroke-width: 8;
+  stroke-dasharray: 44 44;
+  animation: pass var(--dash-duration) linear infinite paused;
+}
+
+.road[data-is-moving='true'] .dashes {
+  animation-play-state: running;
+}
+
+@keyframes pass {
+  to {
+    stroke-dashoffset: -88;
+  }
+}

@@ -1,0 +1,19 @@
+.position {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-paper);
+  border-radius: 50%;
+  background: var(--color-indigo);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--color-butter) 55%, transparent),
+    var(--shadow-float);
+}
+
+.arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--color-butter);
+  fill: var(--color-butter);
+}

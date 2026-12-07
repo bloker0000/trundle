@@ -1,0 +1,55 @@
+.buttons {
+  display: grid;
+  flex: none;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+/* when the visible map between the panels is too low for a column of two, they stand in a row */
+@container (max-height: 160px) {
+  .buttons {
+    grid-auto-flow: column;
+  }
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  color: var(--color-indigo);
+  box-shadow: var(--shadow-float);
+  transition:
+    transform var(--motion-quick) var(--ease-out),
+    background-color var(--motion-quick) var(--ease-out),
+    color var(--motion-quick) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.button svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.4;
+}
+
+.button:active {
+  background: var(--color-wash);
+}
+
+.button:disabled {
+  color: var(--color-line);
+  cursor: default;
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--color-indigo);
+  background: var(--color-indigo);
+  color: var(--color-butter);
+}

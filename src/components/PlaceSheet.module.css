@@ -1,0 +1,23 @@
+.main {
+  font-size: var(--size-large);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.detail {
+  margin-top: 2px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.distance {
+  margin-top: 6px;
+  font-size: var(--size-small);
+  color: var(--color-muted);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}

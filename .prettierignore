@@ -1,0 +1,5 @@
+dist
+coverage
+notes
+public/recorded
+package-lock.json

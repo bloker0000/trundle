@@ -1,0 +1,67 @@
+/* on top of the map like every screen, and it scrolls by itself */
+.page {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--color-wash);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(12px, var(--safe-top)) max(var(--gutter), var(--safe-right)) 12px max(var(--gutter), var(--safe-left));
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+
+.back {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-indigo);
+  font-weight: 800;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+}
+
+.article {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 28px max(var(--gutter), var(--safe-right)) 48px max(var(--gutter), var(--safe-left));
+}
+
+.article h1 {
+  font-size: var(--size-figure);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--color-indigo);
+}
+
+.article h2 {
+  margin-top: 32px;
+  font-size: var(--size-large);
+  font-weight: 900;
+}
+
+.article p,
+.article ul {
+  margin-top: 12px;
+}
+
+.article ul {
+  padding-left: 1.2em;
+}
+
+.article li + li {
+  margin-top: 6px;
+}

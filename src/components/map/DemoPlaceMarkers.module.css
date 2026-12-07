@@ -1,0 +1,55 @@
+.marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 3px solid var(--color-paper);
+  border-radius: 50%;
+  background: var(--color-butter);
+  color: var(--color-indigo);
+  box-shadow: var(--shadow-float);
+  transition: transform var(--motion-quick) var(--ease-out);
+  animation: pop var(--motion-base) var(--ease-land) backwards;
+  animation-delay: calc(var(--order, 0) * 24ms);
+}
+
+/* a thumb needs more room than the circle shows */
+.marker::after {
+  position: absolute;
+  inset: -8px;
+  content: '';
+}
+
+.marker:hover {
+  transform: scale(1.12);
+}
+
+.marker:active {
+  transform: scale(0.94);
+}
+
+.marker svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.4;
+}
+
+[data-is-leaving] .marker {
+  animation: shrink var(--motion-base) var(--ease-in) forwards;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes shrink {
+  to {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

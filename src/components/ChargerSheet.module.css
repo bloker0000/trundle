@@ -1,0 +1,98 @@
+.sheet {
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  max-height: 46vh;
+  padding-block: 14px 0;
+  overflow: hidden;
+}
+
+/* next to the map it can be as tall as the room under the search bar */
+@media (min-width: 600px) and (max-height: 559px) {
+  .sheet {
+    max-height: calc(100vh - 104px);
+  }
+}
+
+.top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+}
+
+.title {
+  font-size: var(--size-large);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* from edge to edge and on under the home bar, the sheet itself keeps no room there */
+.list {
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 0 max(20px, var(--safe-bottom));
+  overflow-y: auto;
+  list-style: none;
+  /* a charger you tap on the map scrolls into view */
+  scroll-behavior: smooth;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px var(--gutter);
+  border-top: 1px solid var(--color-line);
+  transition: background-color var(--motion-base) var(--ease-out);
+}
+
+.row[aria-current='true'] {
+  background: var(--color-wash);
+}
+
+.facts {
+  display: grid;
+  gap: 2px;
+}
+
+.address {
+  font-weight: 800;
+}
+
+.free {
+  font-weight: 900;
+  color: var(--color-indigo);
+}
+
+.full {
+  font-weight: 900;
+  color: var(--color-muted);
+}
+
+.details {
+  font-size: var(--size-small);
+  color: var(--color-muted);
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0 max(20px, var(--safe-bottom));
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  color: var(--color-indigo);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

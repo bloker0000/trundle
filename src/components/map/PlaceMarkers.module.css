@@ -1,0 +1,49 @@
+.destination {
+  width: 44px;
+  height: 44px;
+  color: var(--color-paper);
+  fill: var(--color-indigo);
+  stroke-width: 1.6;
+  filter: drop-shadow(var(--shadow-pin));
+}
+
+/* drops from a little above and settles on its point, the tip is where it turns */
+.lands {
+  transform-origin: 50% 100%;
+  animation: land var(--motion-morph) var(--ease-land) both;
+}
+
+.start {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--color-indigo);
+  border-radius: 50%;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-float);
+  animation: appear var(--motion-base) var(--ease-out);
+}
+
+/* only fades: the next screen often has the same pin on the same spot, and this one lies over it */
+[data-is-leaving] :is(.destination, .start) {
+  animation: disappear var(--motion-base) var(--ease-in) forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes disappear {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.85);
+  }
+}

@@ -1,0 +1,2 @@
+# git on windows checks files out with crlf by default, then prettier flags every file on the pc
+* text=auto eol=lf

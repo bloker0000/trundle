@@ -1,0 +1,121 @@
+.page {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 0 var(--safe-right) 0 var(--safe-left);
+  background: var(--color-paper);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px;
+  align-items: center;
+  padding: max(10px, var(--safe-top)) 8px 10px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  font-size: var(--size-large);
+  font-weight: 800;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.input:focus {
+  outline: none;
+}
+
+/* the browser draws its own clear cross in a search field, we have our own button */
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.body {
+  overflow-y: auto;
+  padding-bottom: max(16px, var(--safe-bottom));
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px var(--gutter) 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  text-align: left;
+}
+
+.row:active {
+  background: var(--color-wash);
+}
+
+.rowIcon {
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+}
+
+.rowIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.rowText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowMain,
+.rowDetail {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rowMain {
+  font-weight: 800;
+}
+
+.rowDetail {
+  font-size: var(--size-small);
+  color: var(--color-muted);
+}
+
+.here {
+  color: var(--color-indigo);
+}
+
+.message {
+  padding: 20px var(--gutter);
+  font-weight: 700;
+  color: var(--color-muted);
+}

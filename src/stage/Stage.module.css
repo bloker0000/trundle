@@ -1,0 +1,76 @@
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 88px);
+  align-items: center;
+  min-height: 100svh;
+  padding: 28px clamp(28px, 4vw, 72px);
+  overflow: hidden;
+  background: var(--color-butter);
+  color: var(--color-indigo);
+  font-size: 1.15rem;
+  text-wrap: pretty;
+}
+
+/* the road hangs behind the phone, the texts stand in front of it */
+.phone {
+  position: relative;
+}
+
+.intro,
+.side {
+  position: relative;
+  z-index: 1;
+}
+
+.intro {
+  display: grid;
+  gap: 18px;
+  justify-self: end;
+  max-width: 24rem;
+}
+
+.name {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.heading {
+  font-size: clamp(2.2rem, 4.2vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.side {
+  display: grid;
+  gap: 40px;
+  max-width: 19rem;
+}
+
+.credit {
+  font-size: 1rem;
+}
+
+/* a tablet held upright: the texts go under each other next to the phone */
+@media (max-width: 1060px) {
+  .stage {
+    grid-template: 1fr auto / minmax(0, 1fr) auto;
+    row-gap: 32px;
+  }
+
+  .intro {
+    align-self: end;
+    justify-self: start;
+  }
+
+  .phone {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .side {
+    grid-row: 2;
+    align-self: start;
+  }
+}

@@ -1,0 +1,70 @@
+/* stands at the top of the visible map, under the turn banner */
+.problem {
+  position: absolute;
+  top: 10px;
+  right: var(--gutter);
+  left: var(--gutter);
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  font-weight: 800;
+  box-shadow: var(--shadow-float);
+}
+
+.recenter {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  white-space: nowrap;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-indigo);
+  color: var(--color-paper);
+  font-weight: 900;
+  box-shadow: var(--shadow-float);
+  pointer-events: auto;
+  transition: transform var(--motion-quick) var(--ease-out);
+  animation: recenter-in var(--motion-base) var(--ease-land) both;
+}
+
+.recenter:active {
+  transform: scale(0.96);
+}
+
+.recenter svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-butter);
+}
+
+.arrival {
+  justify-items: center;
+  text-align: center;
+}
+
+.arrival > button {
+  width: 100%;
+}
+
+.flag {
+  width: 40px;
+  height: 40px;
+  color: var(--color-indigo);
+  fill: var(--color-butter);
+}
+
+.arrivalPlace {
+  font-size: var(--size-large);
+  font-weight: 800;
+}
+
+/* the follow button shows up the moment you move the map yourself, so it comes in where you look */
+@keyframes recenter-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}

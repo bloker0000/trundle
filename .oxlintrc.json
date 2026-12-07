@@ -1,0 +1,52 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "ignorePatterns": ["dist/**", "notes/**"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/only-export-components": [
+      "error",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "eslint/id-length": [
+      "error",
+      {
+        "min": 2,
+        "exceptions": ["i", "j", "x", "y", "z", "_"]
+      }
+    ],
+    "eslint/no-magic-numbers": [
+      "error",
+      {
+        "ignore": [0, 1, 2, -1, 100],
+        "ignoreArrayIndexes": true
+      }
+    ],
+    "eslint/no-nested-ternary": "error",
+    "eslint/max-lines": [
+      "error",
+      {
+        "max": 300,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["tests/**"],
+      "rules": {
+        "eslint/no-magic-numbers": "off"
+      }
+    },
+    {
+      "files": ["src/data/**"],
+      "rules": {
+        "eslint/no-magic-numbers": "off"
+      }
+    }
+  ]
+}

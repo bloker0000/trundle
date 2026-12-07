@@ -1,0 +1,19 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--color-butter);
+  transition: opacity var(--motion-morph) var(--ease-out);
+}
+
+.screen[data-is-done='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo {
+  width: 132px;
+  height: 132px;
+}

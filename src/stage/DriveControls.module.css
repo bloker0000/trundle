@@ -1,0 +1,55 @@
+/* the same height with and without the buttons, so nothing jumps when a drive starts */
+.controls {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-height: 150px;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.speeds {
+  display: flex;
+  border-radius: var(--radius-control);
+  background: var(--color-indigo);
+}
+
+.speed,
+.pause {
+  min-width: 54px;
+  height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-indigo);
+  color: var(--color-paper);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.speed[aria-pressed='true'] {
+  border: 4px solid var(--color-indigo);
+  background: var(--color-paper);
+  color: var(--color-indigo);
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.pause svg {
+  width: 22px;
+  height: 22px;
+  fill: currentcolor;
+}
